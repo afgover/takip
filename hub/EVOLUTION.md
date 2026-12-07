@@ -1091,3 +1091,12 @@ işi, bitiş çizgisi değil. Bitiş çizgisi olsaydı aşama hiç kapanmazdı �
   2026-11-08 (iki okuyucu aynı puanı versin). Değerler sabit belirteç, hub diline çevrilmez. Reddedilen: alt
   görev ve bağımlılık (döngü denetimi ayrı iş, sonraki sürüm). Uygulama sabiti 1.42; uygulama yeni alanları
   henüz göstermiyor ([B-150](BACKLOG.md#B-150)); APK yeniden derlenmedi.
+- 2026-12-07: Sözleşme [1.43](SYSTEM.md#4): **yönetim başlığı (`topic`), `op: topic` ve G-003 (hepsi isteğe
+  bağlı).** Merkez proje panosu açık konuları yönetim başlıklarına bölüyor ve kişilere proje × başlık yetkisi
+  verecek (asistan K-019, K-021; kullanıcı kararı 2026-12-07T10:21Z ve 10:24Z, "takip sözleşmesini (merkez
+  kullananlar için) bu minvalde yenileyebilirsin"). Eklenenler: §4 "Konu" (dokuz başlık + `atanmamis`, tek değer,
+  dilden bağımsız tanıtıcılar; görevde `topic:`, güvenlik kaydında `Konu`/`Topic`, backlog maddesinde
+  `[konu: …]`/`[topic: …]`; atanmamış kayıt yalnız "tüm başlıklar" yetkilisine görünür), §4 `op: topic`
+  (görev, güvenlik kaydı ve backlog maddesi hedefi), §6 backlog katmanı (sayıya ve renge girmez), §12 `Konu`
+  alanı, §13 G-003 (önce backlog temizliği, sonra açık kayıtlara başlık). Alan adı İngilizce (dil kuralı), değer
+  tanıtıcıları Türkçe ASCII ve her dilde aynı. Uygulama ve denetim aracı henüz alanı okumuyor.

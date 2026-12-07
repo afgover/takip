@@ -5,7 +5,7 @@ ve hangi şemaya uyacağını** tanımlar. Agent ve kullanıcı uygulaması bu s
 dışına çıkmaz. Sözleşme değişiklikleri `EVOLUTION.md`'ye kaydedilir ve bu dosyanın
 başındaki sürüm numarası artırılır.
 
-**Sözleşme sürümü:** 1.42
+**Sözleşme sürümü:** 1.43
 **Ana kopya (master):** `afgover/takip` → `hub/SYSTEM.md` (tr, **kanonik**) ·
 `hub/SYSTEM.en.md` (en)
 (bkz. §10 — her hub kendi kopyasını, kendi dilindeki varyanttan günceller)
@@ -364,6 +364,7 @@ actor: "ayse"                # (v1.42) Merkez kaydında işlemi yapan
 closed_as: done              # (v1.42) yalnız done/: done | cancelled
 defer_until: 2026-12-01      # (v1.42) isteğe bağlı: o güne kadar gündemden
                              # düşer — bkz. "Görev işlemleri"
+topic: hukuk                 # (v1.43) isteğe bağlı: yönetim başlığı — bkz. "Konu"
 # Karar alanları (v1.42: recommended, importance, blocks, reversible,
 # involves, asked_by, effort, supersedes) — bkz. "Karar kaydı"
 
@@ -783,6 +784,46 @@ Ev sahibi IBAN'ı değiştirdi, yenisi notlarda.
 - Aynı göreve birden çok atama olayı varsa geçerli olan, `created` tarihi en
   yeni olandır.
 
+### Konu — yönetim başlığı (v1.43)
+
+Merkez kullanan kullanıcının proje panosu her projeyi yönetim başlıklarına
+böler ve her başlıkta açık konuları sırayla gösterir; kişilere yetki de
+proje × başlık düzeyinde verilir (asistan K-019, K-021). Bunun için açık
+kayıt hangi başlığa ait olduğunu taşır. Alan **isteğe bağlıdır**: Merkez
+kullanmayan hub yazmak zorunda değildir, bilmeyen okuyucu yok sayar (R-008).
+
+| Değer | Başlık |
+|---|---|
+| `guvenlik` | Güvenlik |
+| `hukuk` | Hukuk ve uyum (KVKK, sözleşmeler, mağaza beyanları) |
+| `destek` | Destek/CRM |
+| `arge` | Ar-Ge (araştırma, deney, doğrulama) |
+| `altyapi` | Altyapı ve yedek |
+| `finans` | Finans/muhasebe |
+| `reklam` | Pazarlama/reklam |
+| `sosyal` | Sosyal medya |
+| `urun` | Ürün geliştirme (özellik, hata, sürüm işi) |
+| `atanmamis` | Henüz atanmadı |
+
+- **Tek değer.** Kayıt bir ana başlık taşır; ilgili başka başlık metinde
+  anılır. Gerekçe yetki: kayıt iki başlıkta olsa, yalnız birine yetkisi olan
+  kişinin onu görüp görmeyeceği belirsiz kalırdı.
+- **Nerede:** görev frontmatter'ında `topic:` (alan adı kuralı gereği
+  İngilizce); `SECURITY.md` kaydında `- **Konu:**` satırı (İngilizce hub'da
+  `- **Topic:**`; yoksa `guvenlik` sayılır); `BACKLOG.md` maddesinde satır
+  sonunda `[konu: hukuk]` (İngilizce hub'da `[topic: hukuk]`; yoksa
+  `atanmamis`).
+- **Değerler dilden bağımsızdır:** tablodaki tanıtıcılar her hub'da aynen
+  yazılır (Merkez'in `result` sözcükleri gibi); ekranda dile göre ad gösterilir.
+- **Kim yazar:** yeni kaydı açan ajan, emin olduğunda. Emin değilse
+  `atanmamis` yazar; tahmin etmez. Kullanıcı ya da yetkili kişi başlığı
+  Merkez'den değiştirir (`op: topic`, aşağıda).
+- **Okuma:** listede olmayan değer `atanmamis` sayılır ve uyum raporunda
+  anılır; okuyucu düzeltmez (§17).
+- **Yetki:** başlığı atanmamış kayıt yalnız o projede "tüm başlıklar"
+  yetkisi olan kişiye görünür. Başlık bu yüzden görünürlüğü belirler;
+  atanmamış bırakmak kaydı gizler, yanlış atamak başkasına açar.
+
 ### Görev işlemleri — `op` olayları ve görev işleyici (v1.42)
 
 Merkez (çok kullanıcılı arka uç, uygulamanın sunucu karşılığı) uygulamadan
@@ -800,7 +841,7 @@ gelir (R-008).
 | `actor` | olay; işlenen görevin notu | İşlemi yapanın tanıtıcısı. `author` GitHub hesabıdır; Merkez üyesinin GitHub hesabı olmayabilir (sahipte ikisi aynı) |
 | `request_id` | olay | İstemcinin ürettiği istek kimliği (`[A-Za-z0-9_-]`, 16–64). Aynı kimlikle gelen ikinci istek yeni dosya üretmez, yeniden uygulanmaz |
 | `uid` | görev | Kalıcı kimlik (ULID); görevi açan yazar, değişmez. Numara verilmeden önce de görevi tek anlamlı gösterir. `target` yine dosya adıdır (v1.37) |
-| `op` | olay, `tags: [op]` ile | `edit` \| `close` \| `cancel` \| `reopen` \| `defer` |
+| `op` | olay, `tags: [op]` ile | `edit` \| `close` \| `cancel` \| `reopen` \| `defer` \| (v1.43) `topic` |
 | `base` | olay | İsteğe bağlı: hedefin istemcinin bildiği blob SHA'sı |
 | `closed_as` | `done/`daki görev | `done` \| `cancelled`; yokluğu `done` demektir. İptal için klasör açılmaz, "durum = klasör" korunur |
 | `defer_until` | görev | `YYYY-MM-DD`. `due`'dan ayrıdır: dış son tarih değil, "o güne kadar bakma". Görev klasör değiştirmez; okuyucular o güne kadar onu gündem listelerinden (Bugün, brifing) düşürür, gün gelince geri döner |
@@ -831,7 +872,10 @@ result: "uygulandi T-12 active → done"   # işlendikten sonra
 
 `edit` gövdesi değişen her alan için bilinen ve istenen değeri taşır
 (`- **priority:** "high" → "low"`); `defer` ise
-`- **defer_until:** 2026-12-01`.
+`- **defer_until:** 2026-12-01`. (v1.43) `topic` ise
+`- **topic:** "atanmamis" → "hukuk"`; hedef görev değil de güvenlik kaydı ya
+da backlog maddesiyse `target` `SECURITY.md#SEC-012` ya da `BACKLOG.md#B-301`
+biçimindedir.
 
 **Geçişler** — işleyici de ajan da aynı kuralla uygular:
 
@@ -842,6 +886,7 @@ result: "uygulandi T-12 active → done"   # işlendikten sonra
 | `cancel` | → `done/`, `closed_as: cancelled`, `result` gerekçe ya da `iptal` |
 | `reopen` | `done/` → `active/`, `closed_as` kaldırılır |
 | `defer` | `defer_until` yazılır, klasör değişmez |
+| `topic` | (v1.43) görevde `topic:`, güvenlik kaydında `- **Konu:**`, backlog maddesinde `[konu: …]` yazılır; karşılaştır-ve-yaz `edit` gibi; klasör değişmez |
 
 - **Karşılaştır-ve-yaz (`edit`):** her alanın güncel değeri olaydaki
   bilinen değerle aynıysa yazılır; zaten istenen değerdeyse dokunulmaz;
@@ -981,6 +1026,11 @@ isteğe bağlıdır; onsuz yazılmış kayıtlar geçerliliğini korur (R-008).
 - Yeni iş her zaman ilgili faza ID sırasıyla eklenir; faz bittiğinde faz başlığına
   ✅ ve bitiş tarihi yazılır.
 - Ayrıntılı biçim `BACKLOG.md`'nin başında tanımlıdır.
+- (v1.43) Madde isteğe bağlı olarak satır sonunda `[konu: <değer>]` taşır
+  (§4 "Konu"). Panoda backlog maddeleri başlık alır ama ayrı katmandadır:
+  başlığın açık konu sayısına ve rengine girmez, listede en altta durur.
+  Son tarih konan ya da kullanıcıdan bir şey bekleyen madde göreve
+  dönüşür ve üst katmana çıkar.
 
 ## 7. `EVOLUTION.md` — projenin evrimi
 
@@ -1239,6 +1289,7 @@ Kayıt biçimi `knowledge/` ile aynı (§5), iki ek alanla:
 | | `karar` | (v1.25) Sonuçları kabul edilmiş güvenlik kararı |
 | `Durum` | `acik` | Henüz kapanmadı — ekranda öne alınır |
 | | `kapali` | Tamamlandı ya da giderildi |
+| `Konu` | §4 "Konu" değerleri | (v1.43) isteğe bağlı; yoksa `guvenlik`. Örn. KVKK kaydı `hukuk` |
 
 Türkçe karakter kullanılmaz (dosya adı kuralıyla aynı gerekçe); ekranda
 okunabilir karşılıkları gösterilir.
@@ -1339,6 +1390,28 @@ türetilemeyen bir değer uydurulmaz — o karar olduğu gibi bırakılır ve
 kullanıcıya listelenir (G-001'deki gerekçe: yanlış alan, doğru görünen
 yanlış bir puan üretir). Kapatılan ve birleştirilenler kullanıcıya tek
 satırda söylenir. Asistan bu işi başka hub'larda yapmaz (§17).
+
+### G-003 — Açık kayıtlara başlık yaz (v1.43)
+
+- **Kimi ilgilendiriyor:** Merkez proje panosunda görünen ve sözleşme
+  **1.43'ten önce** açılmış açık kayıtları bulunan hub'lar (asistan
+  kayıt defterindeki projeler). Merkez kullanmayan hub'da yapacak bir şey yok.
+- **Ne zaman kalkar:** ilgilendiği hub'larda uygulandıktan sonra; ana kopya
+  maddeyi sildiğinde herkes için biter.
+- **Neden geçici:** 1.43 `topic` alanını getirdi ama geriye dönük
+  çalışmıyor; panodaki başlıklar eski kayıtlar başlık alana kadar eksik kalır.
+
+Proje ajanı sözleşmeyi 1.43'e yükselttiği ilk oturumda önce `BACKLOG.md`'yi
+gözden geçirir: işlevini yitirmiş, başka yöne gitmiş, karar alınmış ya da
+gereksiz maddeleri §6 kuralıyla kapatır (silmez); emin olmadıklarını tek bir
+`waiting/` görevinde kullanıcıya sorar. Sonra açık kayıtlara (`inbox`,
+`active`, `waiting` görevleri; durumu `acik` ya da kısmi güvenlik kayıtları;
+işaretlenmemiş backlog maddeleri) başlık (`topic`) yazar. Emin olmadığına `atanmamis`
+yazar. Asistan bu arada kendi deposunda bir öneri eşlemesi tutabilir (kayıt
+→ başlık); hub kaydı başlık taşıdığı anda hub'ınki geçerlidir. Asistan
+başka hub'a yazmaz (§17).
+
+Kural **idempotent**: başlık taşıyan kayıt atlanır.
 
 ## 14. `PLAN.md` — görev ağacı (v1.25, geriye dönük plan v1.26)
 
